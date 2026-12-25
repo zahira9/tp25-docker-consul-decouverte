@@ -1,0 +1,19 @@
+server:
+  port: ${PORT:8302}
+
+spring:
+  application:
+    name: client-reservation
+  cloud:
+    consul:
+      host: ${CONSUL_HOST:localhost}
+      port: 8500
+      discovery:
+        register: false     # le client ne s'enregistre pas, il consomme
+        health-check-interval: 10s
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info

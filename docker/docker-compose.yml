@@ -1,0 +1,47 @@
+# TP 25 - stack complete : Consul + 2 instances de service-hotel + client
+#   docker compose -f docker/docker-compose.yml up -d --build
+#   Consul UI : http://localhost:8500    client : http://localhost:8302
+services:
+
+  consul:
+    image: hashicorp/consul:1.20
+    container_name: tp25-consul
+    command: agent -dev -client=0.0.0.0
+    ports:
+      - "8500:8500"
+
+  hotel-1:
+    build:
+      context: ..
+      dockerfile: service-hotel/Dockerfile
+    container_name: tp25-hotel-1
+    environment:
+      CONSUL_HOST: consul
+      INSTANCE: hotel-docker-1
+      PORT: 8080
+    depends_on: [consul]
+    expose: ["8080"]
+
+  hotel-2:
+    build:
+      context: ..
+      dockerfile: service-hotel/Dockerfile
+    container_name: tp25-hotel-2
+    environment:
+      CONSUL_HOST: consul
+      INSTANCE: hotel-docker-2
+      PORT: 8080
+    depends_on: [consul]
+    expose: ["8080"]
+
+  reservation:
+    build:
+      context: ..
+      dockerfile: client-reservation/Dockerfile
+    container_name: tp25-reservation
+    environment:
+      CONSUL_HOST: consul
+      PORT: 8080
+    depends_on: [consul]
+    ports:
+      - "8302:8080"

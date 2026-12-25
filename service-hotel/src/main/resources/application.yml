@@ -1,0 +1,20 @@
+server:
+  port: ${PORT:8301}
+
+spring:
+  application:
+    name: service-hotel
+  cloud:
+    consul:
+      host: ${CONSUL_HOST:localhost}
+      port: 8500
+      discovery:
+        instance-id: ${spring.application.name}:${INSTANCE:local}
+        health-check-interval: 10s
+        prefer-ip-address: true
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
